@@ -159,7 +159,7 @@ unique_name_in_owner = true
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CenteringParent/ClippingParent/TSBonusTexture/TSBonusArea" unique_id=104149843]
 polygon = PackedVector2Array(0, 261, 35, 242, 61, 235, 76, 217, 93, 214, 100, 225, 103, 256, 117, 276, 125, 301, 122, 340, 108, 361, 74, 374, 29, 374, 2, 366)
 
-[node name="SettingsMenu" parent="." unique_id=780968585 instance=ExtResource("2_q7xs3")]
+[node name="SettingsMenu" parent="CenteringParent/ClippingParent" unique_id=780968585 instance=ExtResource("2_q7xs3")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
