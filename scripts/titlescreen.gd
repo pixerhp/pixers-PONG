@@ -20,6 +20,10 @@ func _process(_delta: float):
 			%SettingsMenu.visible = false
 		elif %BonusArtParent.visible:
 			%BonusArtParent.visible = false
+		#else:
+			## !!! (I'm less sure about whether this functionality should be a thing,
+			## for example, accidentally quitting the game when exiting submenus.)
+			#_on_quit_button_pressed()
 
 
 func _on_play_button_pressed():
