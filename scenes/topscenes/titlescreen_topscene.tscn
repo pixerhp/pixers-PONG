@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cegaw2nxwc301" path="res://assets/art/titlescreen_bonus.png" id="4_bjlud"]
 [ext_resource type="Texture2D" uid="uid://c6b1lqjbt6o00" path="res://assets/art/titlescreen_play.png" id="5_6080r"]
 [ext_resource type="Texture2D" uid="uid://uvkvcn18q2tt" path="res://assets/art/titlescreen_settings.png" id="6_hab8c"]
+[ext_resource type="Texture2D" uid="uid://dhsc1gvgbgl4t" path="res://assets/art/bonus_artwork.png" id="9_bjlud"]
 
 [node name="TitlescreenTopscene" type="Control" unique_id=1092844895]
 layout_mode = 3
@@ -164,6 +165,28 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
+[node name="BonusArtParent" type="Panel" parent="CenteringParent/ClippingParent" unique_id=834836323]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BonusArtTextureRect" type="TextureRect" parent="CenteringParent/ClippingParent/BonusArtParent" unique_id=1048627375]
+custom_maximum_size = Vector2(600, 600)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_right = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_bjlud")
+
 [connection signal="input_event" from="CenteringParent/ClippingParent/TSBackgroundTexture/TSPixerArea" to="." method="_on_ts_area_input_event" binds= ["pixer"]]
 [connection signal="input_event" from="CenteringParent/ClippingParent/TSBackgroundTexture/TSTitleArea" to="." method="_on_ts_area_input_event" binds= ["title"]]
 [connection signal="input_event" from="CenteringParent/ClippingParent/TSGlassesTexture/TSGlassesArea" to="." method="_on_ts_area_input_event" binds= ["glasses"]]
@@ -181,3 +204,4 @@ layout_mode = 1
 [connection signal="input_event" from="CenteringParent/ClippingParent/TSBonusTexture/TSBonusArea" to="." method="_on_ts_area_input_event" binds= ["bonus"]]
 [connection signal="mouse_entered" from="CenteringParent/ClippingParent/TSBonusTexture/TSBonusArea" to="." method="_on_ts_area_entered" binds= ["bonus"]]
 [connection signal="mouse_exited" from="CenteringParent/ClippingParent/TSBonusTexture/TSBonusArea" to="." method="_on_ts_area_exited" binds= ["bonus"]]
+[connection signal="gui_input" from="CenteringParent/ClippingParent/BonusArtParent" to="." method="_on_bonus_art_clicked"]

@@ -14,10 +14,12 @@ func reset_framing(content_size: Vector2i):
 func _process(_delta: float):
 	if (
 		(not Globals.listening_for_input) and 
-		Input.is_action_just_pressed("pause_escape") and 
-		%SettingsMenu.visible
+		Input.is_action_just_pressed("pause_escape")
 	):
-		%SettingsMenu.visible = false
+		if %SettingsMenu.visible:
+			%SettingsMenu.visible = false
+		elif %BonusArtParent.visible:
+			%BonusArtParent.visible = false
 
 
 func _on_play_button_pressed():
@@ -80,4 +82,11 @@ func _on_ts_area_input_event(_viewport, event, _shape_idx, which: String):
 			"settings":
 				%SettingsMenu.visible = true
 			"bonus":
-				get_tree().change_scene_to_file("res://scenes/topscenes/bonus_topscene.tscn")
+				%BonusArtParent.visible = true
+				#get_tree().change_scene_to_file("res://scenes/topscenes/bonus_topscene.tscn")
+			"close_bonus":
+				%BonusArtParent.visible = false
+
+func _on_bonus_art_clicked(event):
+	if (event is InputEventMouseButton) and (event.button_index == MouseButton.MOUSE_BUTTON_LEFT) and event.pressed:
+		%BonusArtParent.visible = false
