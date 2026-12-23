@@ -112,6 +112,21 @@ position = Vector2(1000, 775)
 scale = Vector2(4, 4)
 texture = ExtResource("3_otiun")
 
+[node name="Mirror" type="ColorRect" parent="CenteringParent" unique_id=1663370833]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -157.0
+offset_top = 151.0
+offset_right = 157.0
+offset_bottom = 465.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
 [node name="GrayscaleFilter" type="ColorRect" parent="." unique_id=2129250288]
 visible = false
 material = ExtResource("4_ed6ls")
