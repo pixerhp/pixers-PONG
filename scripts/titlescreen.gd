@@ -20,6 +20,8 @@ func _process(_delta: float):
 			%SettingsMenu.visible = false
 		elif %BonusArtParent.visible:
 			%BonusArtParent.visible = false
+		elif %CreditsParent.visible:
+			%CreditsParent.visible = false
 		#else:
 			## !!! (I'm less sure about whether this functionality should be a thing,
 			## for example, accidentally quitting the game when exiting submenus.)
@@ -79,8 +81,7 @@ func _on_ts_area_input_event(_viewport, event, _shape_idx, which: String):
 			"exit":
 				get_tree().quit()
 			"glasses":
-				# TODO
-				print("[[[[ CREDITS, NOT YET IMPLEMENTED! ]]]]")
+				%CreditsParent.visible = true
 			"play":
 				get_tree().change_scene_to_file("res://scenes/topscenes/gameplay_topscene.tscn")
 			"settings":
@@ -88,9 +89,10 @@ func _on_ts_area_input_event(_viewport, event, _shape_idx, which: String):
 			"bonus":
 				%BonusArtParent.visible = true
 				#get_tree().change_scene_to_file("res://scenes/topscenes/bonus_topscene.tscn")
-			"close_bonus":
-				%BonusArtParent.visible = false
 
 func _on_bonus_art_clicked(event):
 	if (event is InputEventMouseButton) and (event.button_index == MouseButton.MOUSE_BUTTON_LEFT) and event.pressed:
 		%BonusArtParent.visible = false
+func _on_credits_panel_clicked(event):
+	if (event is InputEventMouseButton) and (event.button_index == MouseButton.MOUSE_BUTTON_LEFT) and event.pressed:
+		%CreditsParent.visible = false

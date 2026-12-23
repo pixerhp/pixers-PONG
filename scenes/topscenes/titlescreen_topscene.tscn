@@ -187,6 +187,50 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("9_bjlud")
 
+[node name="CreditsParent" type="Panel" parent="CenteringParent/ClippingParent" unique_id=222463461]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CenteringParent/ClippingParent/CreditsParent" unique_id=1728082603]
+custom_maximum_size = Vector2(600, 600)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CenteringParent/ClippingParent/CreditsParent/ColorRect" unique_id=1759316852]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "
+[center][i]pixer's PONG[/i]
+A game by Pixer H. P. of Fleradove Games
+Created 2026/2 - [[[[]]]][/center]
+
+[center]This game is built on the Godot Engine!
+https://godotengine.org/license/[/center]
+
+Software tools used:
+Aseprite - Used to draw the pixel art assets
+ibisPaint X - Used to draw the concept/bonus artwork
+FL Studio 2026 - Used to compose the music and sound effects 
+	(the saxophone VST used in the music was created by Agus Hardiman)
+
+(No generative AI was used in the creation of any of this game's code or assets.)"
+
 [connection signal="input_event" from="CenteringParent/ClippingParent/TSBackgroundTexture/TSPixerArea" to="." method="_on_ts_area_input_event" binds= ["pixer"]]
 [connection signal="input_event" from="CenteringParent/ClippingParent/TSBackgroundTexture/TSTitleArea" to="." method="_on_ts_area_input_event" binds= ["title"]]
 [connection signal="input_event" from="CenteringParent/ClippingParent/TSGlassesTexture/TSGlassesArea" to="." method="_on_ts_area_input_event" binds= ["glasses"]]
@@ -205,3 +249,4 @@ texture = ExtResource("9_bjlud")
 [connection signal="mouse_entered" from="CenteringParent/ClippingParent/TSBonusTexture/TSBonusArea" to="." method="_on_ts_area_entered" binds= ["bonus"]]
 [connection signal="mouse_exited" from="CenteringParent/ClippingParent/TSBonusTexture/TSBonusArea" to="." method="_on_ts_area_exited" binds= ["bonus"]]
 [connection signal="gui_input" from="CenteringParent/ClippingParent/BonusArtParent" to="." method="_on_bonus_art_clicked"]
+[connection signal="gui_input" from="CenteringParent/ClippingParent/CreditsParent" to="." method="_on_credits_panel_clicked"]
